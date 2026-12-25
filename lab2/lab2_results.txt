@@ -1,0 +1,266 @@
+TASK 1
+                                90
+                            80
+                        70
+                    60
+                50
+            40
+        30
+    20
+10
+n=9 h=9 min=1 max=9
+            90
+        80
+    70
+        60
+50
+        40
+    30
+        20
+            10
+n=9 h=4 min=4 max=4
+TASK 5
+Insert 30
+Recolor 30(R) -> B
+RBT validation: OK; black height=2
+Insert 20
+RBT validation: OK; black height=2
+Insert 10
+Red-red: parent=20(R) grandparent=30(B) uncle=NIL
+LL
+Recolor 20(R) -> B
+Recolor 30(B) -> R
+RightRotate 30(R)
+RBT validation: OK; black height=2
+    30(R)
+20(B)
+    10(R)
+Insert 10
+Recolor 10(R) -> B
+RBT validation: OK; black height=2
+Insert 20
+RBT validation: OK; black height=2
+Insert 30
+Red-red: parent=20(R) grandparent=10(B) uncle=NIL
+RR
+Recolor 20(R) -> B
+Recolor 10(B) -> R
+LeftRotate 10(R)
+RBT validation: OK; black height=2
+    30(R)
+20(B)
+    10(R)
+Insert 30
+Recolor 30(R) -> B
+RBT validation: OK; black height=2
+Insert 10
+RBT validation: OK; black height=2
+Insert 20
+Red-red: parent=10(R) grandparent=30(B) uncle=NIL
+LR
+LeftRotate 10(R)
+Recolor 20(R) -> B
+Recolor 30(B) -> R
+RightRotate 30(R)
+RBT validation: OK; black height=2
+    30(R)
+20(B)
+    10(R)
+Insert 10
+Recolor 10(R) -> B
+RBT validation: OK; black height=2
+Insert 30
+RBT validation: OK; black height=2
+Insert 20
+Red-red: parent=30(R) grandparent=10(B) uncle=NIL
+RL
+RightRotate 30(R)
+Recolor 20(R) -> B
+Recolor 10(B) -> R
+LeftRotate 10(R)
+RBT validation: OK; black height=2
+    30(R)
+20(B)
+    10(R)
+TASK 6-10,12,15
+Insert 50
+Recolor 50(R) -> B
+RBT validation: OK; black height=2
+Insert 20
+RBT validation: OK; black height=2
+Insert 35
+Red-red: parent=20(R) grandparent=50(B) uncle=NIL
+LR
+LeftRotate 20(R)
+Recolor 35(R) -> B
+Recolor 50(B) -> R
+RightRotate 50(R)
+RBT validation: OK; black height=2
+Insert 10
+Red-red: parent=20(R) grandparent=35(B) uncle=50(R)
+Recolor 20(R) -> B
+Recolor 50(R) -> B
+Recolor 35(B) -> R
+Recolor 35(R) -> B
+RBT validation: OK; black height=3
+Insert 5
+Red-red: parent=10(R) grandparent=20(B) uncle=NIL
+LL
+Recolor 10(R) -> B
+Recolor 20(B) -> R
+RightRotate 20(R)
+RBT validation: OK; black height=3
+Insert 70
+RBT validation: OK; black height=3
+Insert 90
+Red-red: parent=70(R) grandparent=50(B) uncle=NIL
+RR
+Recolor 70(R) -> B
+Recolor 50(B) -> R
+LeftRotate 50(R)
+RBT validation: OK; black height=3
+Insert 60
+Red-red: parent=50(R) grandparent=70(B) uncle=90(R)
+Recolor 50(R) -> B
+Recolor 90(R) -> B
+Recolor 70(B) -> R
+RBT validation: OK; black height=3
+Insert 65
+Red-red: parent=60(R) grandparent=50(B) uncle=NIL
+RR
+Recolor 60(R) -> B
+Recolor 50(B) -> R
+LeftRotate 50(R)
+RBT validation: OK; black height=3
+Insert 80
+RBT validation: OK; black height=3
+Insert 100
+RBT validation: OK; black height=3
+Insert 25
+Red-red: parent=20(R) grandparent=10(B) uncle=5(R)
+Recolor 20(R) -> B
+Recolor 5(R) -> B
+Recolor 10(B) -> R
+RBT validation: OK; black height=3
+Insert 30
+Red-red: parent=25(R) grandparent=20(B) uncle=NIL
+RR
+Recolor 25(R) -> B
+Recolor 20(B) -> R
+LeftRotate 20(R)
+RBT validation: OK; black height=3
+Insert 40
+Red-red: parent=50(R) grandparent=60(B) uncle=65(R)
+Recolor 50(R) -> B
+Recolor 65(R) -> B
+Recolor 60(B) -> R
+Red-red: parent=70(R) grandparent=35(B) uncle=10(R)
+Recolor 70(R) -> B
+Recolor 10(R) -> B
+Recolor 35(B) -> R
+Recolor 35(R) -> B
+RBT validation: OK; black height=4
+Insert 45
+Red-red: parent=40(R) grandparent=50(B) uncle=NIL
+LR
+LeftRotate 40(R)
+Recolor 45(R) -> B
+Recolor 50(B) -> R
+RightRotate 50(R)
+RBT validation: OK; black height=4
+            100(R)
+        90(B)
+            80(R)
+    70(B)
+            65(B)
+        60(R)
+                50(R)
+            45(B)
+                40(R)
+35(B)
+            30(R)
+        25(B)
+            20(R)
+    10(B)
+        5(B)
+In-order: 5(B) 10(B) 20(R) 25(B) 30(R) 35(B) 40(R) 45(B) 50(R) 60(R) 65(B) 70(B) 80(R) 90(B) 100(R) 
+Pre-order: 35(B) 10(B) 5(B) 25(B) 20(R) 30(R) 70(B) 60(R) 45(B) 40(R) 50(R) 65(B) 90(B) 80(R) 100(R) 
+Post-order: 5(B) 20(R) 30(R) 25(B) 10(B) 40(R) 50(R) 45(B) 65(B) 60(R) 80(R) 100(R) 90(B) 70(B) 35(B) 
+Count=15 Height=5 MaxDepth=4 Red=7 Black=8 Leaves=8 MeanDepth=2.4
+Web=4 Database=3 API=4 System=4 
+Search 5: 35(B) -> 10(B) -> 5(B)
+Found BST=4 RBT=3
+Search 35: 35(B)
+Found BST=3 RBT=1
+Search 100: 35(B) -> 70(B) -> 90(B) -> 100(R)
+Found BST=4 RBT=4
+Search 37: 35(B) -> 70(B) -> 60(R) -> 45(B) -> 40(R) -> NIL
+Not found BST=4 RBT=5
+Search 110: 35(B) -> 70(B) -> 90(B) -> 100(R) -> NIL
+Not found BST=4 RBT=4
+TASK 13: n=15 BST height=5 RBT height=5 mean BST=3.8 RBT=3.4
+TASK 14
+BST=15 RBT=6
+BST=15 RBT=6
+BST=5 RBT=5
+TASK 11
+Delete 5(B) children=0
+Delete fix: parent=10(B) sibling=25(B)
+Recolor 30(R) -> B
+LeftRotate 10(B)
+RBT validation: OK; black height=4
+            100(R)
+        90(B)
+            80(R)
+    70(B)
+            65(B)
+        60(R)
+                50(R)
+            45(B)
+                40(R)
+35(B)
+        30(B)
+    25(B)
+            20(R)
+        10(B)
+Delete 10(B) children=1
+Recolor 20(R) -> B
+RBT validation: OK; black height=4
+            100(R)
+        90(B)
+            80(R)
+    70(B)
+            65(B)
+        60(R)
+                50(R)
+            45(B)
+                40(R)
+35(B)
+        30(B)
+    25(B)
+        20(B)
+Delete 25(B) children=2
+Successor 30(B)
+Delete fix: parent=30(B) sibling=20(B)
+Recolor 20(B) -> R
+Delete fix: parent=35(B) sibling=70(B)
+Recolor 60(R) -> B
+Recolor 70(B) -> R
+RightRotate 70(R)
+Recolor 70(R) -> B
+LeftRotate 35(B)
+RBT validation: OK; black height=4
+            100(R)
+        90(B)
+            80(R)
+    70(B)
+        65(B)
+60(B)
+            50(R)
+        45(B)
+            40(R)
+    35(B)
+        30(B)
+            20(R)
+Final Count=12 Height=4 MaxDepth=3 Red=5 Black=7 Leaves=6 MeanDepth=2.08333
+Web=3 Database=3 API=4 System=2 
