@@ -51,7 +51,7 @@ g++ -std=c++17 lab2.cpp -o lab2.exe
 ```powershell
 .\lab2.exe --demo
 .\lab2.exe --test
-````
+```
 
 Linux / macOS:
 
@@ -68,6 +68,66 @@ g++ -std=c++17 lab2.cpp -o lab2
 ./lab2 --test
 ```
 
+### Лабораторная № 3
+
+Windows (PowerShell):
+
+```powershell
+cd lab3
+g++ -std=c++17 main.cpp -o lab3.exe
+.\lab3.exe
+```
+
+Запуск автоматических тестов и экспериментов:
+
+```powershell
+.\lab3.exe --test
+```
+
+Linux / macOS:
+
+```bash
+cd lab3
+g++ -std=c++17 main.cpp -o lab3
+./lab3
+```
+
+Запуск автоматических тестов и экспериментов:
+
+```bash
+./lab3 --test
+```
+
+### Лабораторная № 4
+
+Windows (PowerShell):
+
+```powershell
+cd lab4
+g++ -std=c++17 lab4.cpp -o lab4.exe
+.\lab4.exe
+```
+
+Запуск с интерактивным меню (после демонстрации и тестов):
+
+```powershell
+.\lab4.exe --menu
+```
+
+Linux / macOS:
+
+```bash
+cd lab4
+g++ -std=c++17 lab4.cpp -o lab4
+./lab4
+```
+
+Запуск с интерактивным меню:
+
+```bash
+./lab4 --menu
+```
+
 Каждый блок компиляции выполняется из корня репозитория. Если вы уже в папке другой лабораторной, сначала выполните `cd ..`.
 
-Для остальных работ инструкции будут добавляться вместе с исходным кодом.
+Если репозиторий уже скачан, для получения актуальной версии выполните `git pull` из его корня.
