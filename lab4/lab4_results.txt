@@ -1,0 +1,125 @@
+Task 1-2
+0 0 2 3 4 5 6 7 
+0 0 0 3 4 5 6 7 
+0 0 0 3 3 5 6 7 
+0 0 0 3 3 5 5 7 
+0 0 0 3 3 5 5 5 
+true false
+{0 1 2 } size=3
+{3 4 } size=2
+{5 6 7 } size=3
+3 3
+All: 1
+Task 3: n depth steps
+10 9 9
+100 99 99
+1000 999 999
+Task 4: n first second depth
+1 2 3 4 5 6 7 7 
+7 7 7 7 7 7 7 7 
+8 7 1 1
+10 9 1 1
+100 99 1 1
+1000 999 1 1
+Task 5
+3 2
+5
+Task 6
+0-1
+0 0 2 3 4 5 6 7 
+1 0 0 0 0 0 0 0 
+2-3
+0 0 2 2 4 5 6 7 
+1 0 1 0 0 0 0 0 
+4-5
+0 0 2 2 4 4 6 7 
+1 0 1 0 1 0 0 0 
+6-7
+0 0 2 2 4 4 6 6 
+1 0 1 0 1 0 1 0 
+0-2
+0 0 0 2 4 4 6 6 
+2 0 1 0 1 0 1 0 
+4-6
+0 0 0 2 4 4 4 6 
+2 0 1 0 2 0 1 0 
+0-4
+0 0 0 2 0 4 4 6 
+3 0 1 0 2 0 1 0 
+Task 7: mode depth union find1 find2
+0 999 0 499500 499500
+1 999 0 1997 999
+2 1 997 999 999
+3 1 997 999 999
+4 1 997 999 999
+Task 8
+0 1 2 : a@test.example b@test.example c@test.example 
+3 5 : d@test.example f@test.example 
+4 : e@test.example 
+0 1 2 3 5 6 : a@test.example b@test.example c@test.example d@test.example f@test.example 
+4 : e@test.example 
+7 : g@test.example 
+Task 9
+Conflict 0 != 2
+false
+true
+Task 10
+1 1 0 0 2 
+0 1 0 2 2 
+0 0 0 0 0 
+3 0 4 4 0 
+Areas: 4 sizes: 3 3 1 2 
+1 1 0 0 1 
+0 1 1 1 1 
+0 0 0 0 0 
+2 2 2 2 0 
+Areas: 2 sizes: 7 4 
+Task 11
+1 2 1 2 2 1 1 
+Task 12
+Cycle: 3-5
+PC-01 PC-02 Switch-01 size=3
+Server-01 Switch-02 Server-02 size=3
+Router-01 PC-03 size=2
+Components: 3 additional: 2
+0-2 true
+0-3 false
+3-5 true
+6-7 true
+5-7 false
+Cycle: 3-5
+PC-01 PC-02 Switch-01 Server-01 Switch-02 Server-02 Router-01 PC-03 size=8
+Components: 1 additional: 0
+Cycle: 3-5
+PC-01 PC-02 Switch-01 size=3
+Server-01 Switch-02 Server-02 Router-01 PC-03 size=5
+Components: 2 additional: 1
+Task 13
+1-2: 2
+4-5: 2
+0-2: 3
+5-6: 3
+3-4: 4
+6-7: 4
+1-3: 5
+Edges: 7 total: 23 MST
+1-3: 1
+1-2: 2
+4-5: 2
+0-2: 3
+5-6: 3
+3-4: 4
+5-7: 6
+Edges: 7 total: 21 MST
+1-3: 1
+1-2: 2
+4-5: 2
+0-2: 3
+5-6: 3
+3-4: 4
+Edges: 6 total: 15 forest
+Task 14
+0 0 0 
+0 0 0 
+Areas: 0 sizes: 
+All 10 test scenarios passed
