@@ -1,0 +1,57 @@
+#include <climits>
+#include <iostream>
+#include <string>
+#include <vector>
+#include <algorithm>
+#include <limits>
+#include <stdexcept>
+#include <random>
+#include <iomanip>
+using namespace std;
+enum class Color { Red, Black };
+enum class ServiceType { Web, Database, API, System };
+const char* types[]={"Web","Database","API","System"};
+struct Service { int id; string name; ServiceType type; int priority, activeUsers; };
+struct Node { Service data{}; Color color=Color::Black; Node *left=nullptr,*right=nullptr,*parent=nullptr; };
+class RedBlackTree {
+    Node *nil=new Node, *root=nil;
+    bool trace;
+    void log(string s){if(trace) cout<<s<<'\n';}
+    string tag(Node* n) const {return n==nil?"NIL":to_string(n->data.id)+(n->color==Color::Red?"(R)":"(B)");}
+    void paint(Node* n,Color c){if(n->color!=c){log("Recolor "+tag(n)+(c==Color::Red?" -> R":" -> B"));n->color=c;}}
+    void leftRotate(Node* x){log("LeftRotate "+tag(x));Node* y=x->right;x->right=y->left;if(y->left!=nil)y->left->parent=x;y->parent=x->parent;if(x->parent==nil)root=y;else if(x==x->parent->left)x->parent->left=y;else x->parent->right=y;y->left=x;x->parent=y;}
+    void rightRotate(Node* x){log("RightRotate "+tag(x));Node* y=x->left;x->left=y->right;if(y->right!=nil)y->right->parent=x;y->parent=x->parent;if(x->parent==nil)root=y;else if(x==x->parent->left)x->parent->left=y;else x->parent->right=y;y->right=x;x->parent=y;}
+    void fixInsert(Node* z){while(z->parent->color==Color::Red){Node* p=z->parent;Node* g=p->parent;bool l=p==g->left;Node* u=l?g->right:g->left;log("Red-red: parent="+tag(p)+" grandparent="+tag(g)+" uncle="+tag(u));if(u->color==Color::Red){paint(p,Color::Black);paint(u,Color::Black);paint(g,Color::Red);z=g;}else{if(l&&z==p->right){log("LR");z=p;leftRotate(z);}else if(!l&&z==p->left){log("RL");z=p;rightRotate(z);}else log(l?"LL":"RR");p=z->parent;g=p->parent;paint(p,Color::Black);paint(g,Color::Red);if(l)rightRotate(g);else leftRotate(g);}}paint(root,Color::Black);}
+    void transplant(Node* u,Node* v){if(u->parent==nil)root=v;else if(u==u->parent->left)u->parent->left=v;else u->parent->right=v;v->parent=u->parent;}
+    Node* minimum(Node* x){while(x->left!=nil)x=x->left;return x;}
+    void fixDelete(Node* x){while(x!=root&&x->color==Color::Black){Node* p=x->parent;bool l=x==p->left;Node* w=l?p->right:p->left;log("Delete fix: parent="+tag(p)+" sibling="+tag(w));if(w->color==Color::Red){paint(w,Color::Black);paint(p,Color::Red);if(l)leftRotate(p);else rightRotate(p);w=l?p->right:p->left;}Node* near=l?w->left:w->right;Node* far=l?w->right:w->left;if(near->color==Color::Black&&far->color==Color::Black){if(w!=nil)paint(w,Color::Red);x=p;}else{if(far->color==Color::Black){paint(near,Color::Black);paint(w,Color::Red);if(l)rightRotate(w);else leftRotate(w);w=l?p->right:p->left;}paint(w,p->color);paint(p,Color::Black);paint(l?w->right:w->left,Color::Black);if(l)leftRotate(p);else rightRotate(p);x=root;}}paint(x,Color::Black);}
+    int check(Node* n,long long lo,long long hi,Node* p) const {if(n==nil)return 1;if(n->parent!=p)throw runtime_error("Parent link");if(n->data.id<=lo||n->data.id>=hi)throw runtime_error("BST order");if(n->color==Color::Red&&(n->left->color==Color::Red||n->right->color==Color::Red))throw runtime_error("Red-red");int a=check(n->left,lo,n->data.id,n),b=check(n->right,n->data.id,hi,n);if(a!=b)throw runtime_error("Black height");return a+(n->color==Color::Black);}
+    void verify(){int bh=validate();if(trace)cout<<"RBT validation: OK; black height="<<bh<<'\n';}
+    void clear(Node* n){if(n==nil)return;clear(n->left);clear(n->right);delete n;}
+    int height(Node* n)const{return n==nil?0:1+max(height(n->left),height(n->right));}
+    void walk(Node* n,int order,vector<Node*>& v)const{if(n==nil)return;if(order==1)v.push_back(n);walk(n->left,order,v);if(order==0)v.push_back(n);walk(n->right,order,v);if(order==2)v.push_back(n);}
+    void show(Node* n,int d)const{if(n==nil)return;show(n->right,d+1);cout<<string(d*4,' ')<<tag(n)<<'\n';show(n->left,d+1);}
+public:
+    explicit RedBlackTree(bool t=true):trace(t){nil->left=nil->right=nil->parent=nil;}
+    ~RedBlackTree(){clear(root);delete nil;}
+    RedBlackTree(const RedBlackTree&)=delete;
+    int validate()const{if(root->color!=Color::Black||nil->color!=Color::Black)throw runtime_error("Root/NIL color");return check(root,LLONG_MIN,LLONG_MAX,nil);}
+    Node* search(int k,int& c,bool path=false)const{c=0;Node* n=root;while(n!=nil){++c;if(path)cout<<tag(n);if(k==n->data.id){if(path)cout<<'\n';return n;}if(path)cout<<" -> ";n=k<n->data.id?n->left:n->right;}if(path)cout<<"NIL\n";return nullptr;}
+    bool insert(Service s){log("Insert "+to_string(s.id));Node *p=nil,*x=root;while(x!=nil){p=x;if(s.id==x->data.id)return false;x=s.id<x->data.id?x->left:x->right;}Node* z=new Node{s,Color::Red,nil,nil,p};if(p==nil)root=z;else if(s.id<p->data.id)p->left=z;else p->right=z;fixInsert(z);verify();return true;}
+    bool remove(int k){int c;Node* z=search(k,c);if(!z)return false;log("Delete "+tag(z)+" children="+to_string((z->left!=nil)+(z->right!=nil)));Node* y=z;Color old=y->color;Node* x;if(z->left==nil){x=z->right;transplant(z,x);}else if(z->right==nil){x=z->left;transplant(z,x);}else{y=minimum(z->right);old=y->color;x=y->right;log("Successor "+tag(y));if(y->parent==z)x->parent=y;else{transplant(y,x);y->right=z->right;y->right->parent=y;}transplant(z,y);y->left=z->left;y->left->parent=y;y->color=z->color;}delete z;if(old==Color::Black)fixDelete(x);nil->parent=nil;verify();return true;}
+    vector<Node*> nodes(int order=0)const{vector<Node*> v;walk(root,order,v);return v;}
+    int getHeight()const{return height(root);}
+    void print()const{show(root,0);if(root==nil)cout<<"Empty\n";}
+    void traversals()const{for(int i=0;i<3;i++){cout<<(i==0?"In-order: ":i==1?"Pre-order: ":"Post-order: ");for(auto n:nodes(i))cout<<tag(n)<<' ';cout<<'\n';}}
+    void stats()const{auto v=nodes();int red=0,leaves=0,sum=0,counts[4]={};for(auto n:v){red+=n->color==Color::Red;leaves+=n->left==nil&&n->right==nil;counts[(int)n->data.type]++;for(auto x=n;x->parent!=nil;x=x->parent)sum++;}cout<<"Count="<<v.size()<<" Height="<<getHeight()<<" MaxDepth="<<getHeight()-1<<" Red="<<red<<" Black="<<v.size()-red<<" Leaves="<<leaves<<" MeanDepth="<<(v.empty()?0.0:double(sum)/v.size())<<'\n';for(int i=0;i<4;i++)cout<<types[i]<<'='<<counts[i]<<' ';cout<<'\n';}
+    int keyWithChildren(int count)const{for(auto n:nodes())if((n->left!=nil)+(n->right!=nil)==count)return n->data.id;throw runtime_error("No matching node");}
+};
+class BinarySearchTree {struct B {int key;B *l=nullptr,*r=nullptr;};B* root=nullptr;int h(B* n){return n?1+max(h(n->l),h(n->r)):0;}void clear(B* n){if(n){clear(n->l);clear(n->r);delete n;}}void show(B* n,int d){if(n){show(n->r,d+1);cout<<string(d*4,' ')<<n->key<<'\n';show(n->l,d+1);}}public:~BinarySearchTree(){clear(root);}void insert(int k){B** p=&root;while(*p){if(k==(*p)->key)return;p=k<(*p)->key?&(*p)->l:&(*p)->r;}*p=new B{k};}int comparisons(int k){int c=0;B* p=root;while(p){c++;if(p->key==k)break;p=k<p->key?p->l:p->r;}return c;}int height(){return h(root);}void print(){show(root,0);}};
+Service makeService(int k){return {k,"Service "+to_string(k),ServiceType::API,3,100};}
+const vector<Service> services={
+{50,"Gateway",ServiceType::API,5,420},{20,"Database Core",ServiceType::Database,5,600},{35,"Auth",ServiceType::API,5,380},{10,"Logging",ServiceType::System,2,80},{5,"Backup",ServiceType::System,4,45},{70,"Frontend",ServiceType::Web,3,250},{90,"Analytics",ServiceType::Web,3,210},{60,"Cache",ServiceType::Database,4,150},{65,"Search API",ServiceType::API,4,300},{80,"Billing",ServiceType::API,5,520},{100,"Monitoring",ServiceType::System,4,65},{25,"Reports",ServiceType::Web,2,120},{30,"Catalog",ServiceType::Web,3,280},{40,"Queue",ServiceType::System,3,90},{45,"Storage",ServiceType::Database,4,170}};
+void servicePrint(Node* n){auto s=n->data;cout<<s.id<<" | "<<s.name<<" | "<<types[(int)s.type]<<" | "<<s.priority<<" | "<<s.activeUsers<<'\n';}
+void demo(){cout<<"TASK 1\n";for(auto a:{vector<int>{10,20,30,40,50,60,70,80,90},vector<int>{50,30,70,20,40,60,80,10,90}}){BinarySearchTree b;for(int k:a)b.insert(k);b.print();cout<<"n=9 h="<<b.height()<<" min="<<b.comparisons(10)<<" max="<<b.comparisons(90)<<'\n';}cout<<"TASK 5\n";for(auto a:{vector<int>{30,20,10},vector<int>{10,20,30},vector<int>{30,10,20},vector<int>{10,30,20}}){RedBlackTree t;for(int k:a)t.insert(makeService(k));t.print();}cout<<"TASK 6-10,12,15\n";RedBlackTree t;BinarySearchTree b;for(auto s:services){t.insert(s);b.insert(s.id);}t.print();t.traversals();t.stats();double sa=0,sb=0;for(int k:{5,35,100,37,110}){int c;cout<<"Search "<<k<<": ";auto n=t.search(k,c,true);int bc=b.comparisons(k);cout<<(n?"Found":"Not found")<<" BST="<<bc<<" RBT="<<c<<'\n';sa+=bc;sb+=c;}cout<<"TASK 13: n=15 BST height="<<b.height()<<" RBT height="<<t.getHeight()<<" mean BST="<<sa/5<<" RBT="<<sb/5<<'\n';cout<<"TASK 14\n";vector<int> keys;for(auto s:services)keys.push_back(s.id);auto asc=keys;sort(asc.begin(),asc.end());auto desc=asc;reverse(desc.begin(),desc.end());for(auto a:{asc,desc,keys}){BinarySearchTree bb;RedBlackTree rr(false);for(int k:a){bb.insert(k);rr.insert(makeService(k));}cout<<"BST="<<bb.height()<<" RBT="<<rr.getHeight()<<'\n';}cout<<"TASK 11\n";for(int c:{0,1,2}){int k=t.keyWithChildren(c);t.remove(k);t.print();}cout<<"Final ";t.stats();}
+int readInt(string p,int lo=0,int hi=INT_MAX){while(true){cout<<p;string s;if(!getline(cin,s))throw runtime_error("EOF");try{size_t pos;int x=stoi(s,&pos);if(pos==s.size()&&x>=lo&&x<=hi)return x;}catch(const exception&){}cout<<"Invalid input\n";}}
+Service input(int k){string n;do{cout<<"Название: ";if(!getline(cin,n))throw runtime_error("EOF");}while(n.empty());int ty=readInt("Тип (0 Web, 1 Database, 2 API, 3 System): ",0,3);int p=readInt("Приоритет (1-5): ",1,5);int u=readInt("Активные пользователи: ");return {k,n,(ServiceType)ty,p,u};}
+int main(int argc,char** argv){try{if(argc>1&&string(argv[1])=="--demo"){demo();return 0;}if(argc>1&&string(argv[1])=="--test"){mt19937 gen(42);for(int j=0;j<100;j++){RedBlackTree t(false);vector<int> a(100);for(int i=0;i<100;i++)a[i]=i;shuffle(a.begin(),a.end(),gen);for(int k:a)t.insert(makeService(k));shuffle(a.begin(),a.end(),gen);for(int k:a){if(!t.remove(k))throw runtime_error("Missing key");}if(!t.nodes().empty())throw runtime_error("Not empty");}cout<<"10000 inserts + 10000 deletes: OK\n";return 0;}RedBlackTree t;for(auto s:services)t.insert(s);while(true){cout<<"\n1. Добавить сервис\n2. Найти сервис\n3. Удалить сервис\n4. Изменить сервис\n5. Все сервисы\n6. Структура дерева и обходы\n7. Статистика\n8. Проверить дерево\n9. Выход\n";int cmd=readInt("Команда: ",1,9);if(cmd==9)break;if(cmd<=4){int k=readInt("ID: ");int c;Node* n=t.search(k,c,cmd==2);if(cmd==1){if(n)cout<<"ID уже существует\n";else if(t.insert(input(k)))cout<<"Сервис добавлен\n";}else if(cmd==2){cout<<"Comparisons="<<c<<'\n';if(n){servicePrint(n);cout<<"Depth="<<c-1<<" Color="<<(n->color==Color::Red?"RED":"BLACK")<<'\n';}else cout<<"Не найден\n";}else if(cmd==3)cout<<(t.remove(k)?"Удалён":"Не найден")<<'\n';else if(n){n->data=input(k);cout<<"Изменён\n";}else cout<<"Не найден\n";}else if(cmd==5){for(auto n:t.nodes())servicePrint(n);}else if(cmd==6){t.print();t.traversals();}else if(cmd==7)t.stats();else cout<<"RBT validation: OK; black height="<<t.validate()<<'\n';}}catch(const exception& e){if(string(e.what())=="EOF")return 0;cerr<<"Error: "<<e.what()<<'\n';return 1;}}
