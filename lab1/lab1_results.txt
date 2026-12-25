@@ -1,0 +1,102 @@
+Task 1
+4 x 1
+1 x 2
+Greedy count=3; optimal: 3+3, count=2
+
+Task 2
+Original: A B C D E F G H I J 
+Criterion 1: J(0) D(1) B(2) H(3) F(4) A(5) E(6) I(7) C(8) G(9) 
+Criterion 2: J(6) E(7) H(8) B(9) C(10) F(11) A(12) G(13) I(14) D(15) 
+Criterion 3: E(1) C(2) G(4) H(5) J(6) A(7) B(7) F(7) I(7) D(14) 
+
+Main data
+
+Strategy 1, exam break=0
+B 540 0 490 accept 540
+C 600 540 540 accept 600
+D 630 600 600 accept 630
+A 660 630 480 reject 630
+E 660 630 630 accept 660
+G 700 660 670 accept 700
+F 720 700 660 reject 700
+H 730 700 700 accept 730
+I 760 730 730 accept 760
+J 790 760 760 accept 790
+K 820 790 790 accept 820
+L 850 820 820 accept 850
+M 880 850 850 accept 880
+N 910 880 880 accept 910
+O 940 910 910 accept 940
+Selected: B C D E G H I J K L M N O  | count=13, minutes=440, rejected=2
+
+Strategy 2, exam break=0
+A 480 0 480 accept 660
+B 490 660 490 reject 660
+C 540 660 540 reject 660
+D 600 660 600 reject 660
+E 630 660 630 reject 660
+F 660 660 660 accept 720
+G 670 720 670 reject 720
+H 700 720 700 reject 720
+I 730 720 730 accept 760
+J 760 760 760 accept 790
+K 790 790 790 accept 820
+L 820 820 820 accept 850
+M 850 850 850 accept 880
+N 880 880 880 accept 910
+O 910 910 910 accept 940
+Selected: A F I J K L M N O  | count=9, minutes=450, rejected=6
+
+Strategy 1, exam break=1
+B 540 0 490 accept 540
+D 630 540 600 accept 630
+A 660 630 480 reject 630
+C 660 630 540 reject 630
+E 660 630 630 accept 660
+G 700 660 670 accept 700
+F 720 700 660 reject 700
+I 760 700 730 accept 760
+H 790 760 700 reject 760
+J 790 760 760 accept 790
+K 820 790 790 accept 820
+M 880 820 850 accept 880
+L 910 880 820 reject 880
+N 910 880 880 accept 910
+O 940 910 910 accept 940
+Selected: B D E G I J K M N O  | count=10, minutes=320, rejected=5
+
+Strategy 2, exam break=1
+A 480 0 480 accept 660
+B 490 660 490 reject 660
+C 540 660 540 reject 660
+D 600 660 600 reject 660
+E 630 660 630 reject 660
+F 660 660 660 accept 720
+G 670 720 670 reject 720
+H 700 720 700 reject 720
+I 730 720 730 accept 760
+J 760 760 760 accept 790
+K 790 790 790 accept 820
+L 820 820 820 accept 910
+M 850 910 850 reject 910
+N 880 910 880 reject 910
+O 940 910 910 accept 940
+Selected: A F I J K L O  | count=7, minutes=390, rejected=8
+
+Counterexample
+
+Strategy 1, exam break=1
+Q 540 0 490 accept 540
+R 660 540 540 accept 660
+S 700 660 660 accept 700
+P 720 700 480 reject 700
+T 720 700 700 accept 720
+Selected: Q R S T  | count=4, minutes=170, rejected=1
+
+Strategy 2, exam break=1
+P 480 0 480 accept 720
+Q 490 720 490 reject 720
+R 540 720 540 reject 720
+S 660 720 660 reject 720
+T 700 720 700 reject 720
+Selected: P  | count=1, minutes=240, rejected=4
